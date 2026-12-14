@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch sử Việt Nam – Hành trình ngàn năm</title>
+  <meta name="description" content="Bảo tàng lịch sử Việt Nam trên không gian số: dòng thời gian đa tuyến từ năm hiện tại ngược về thời Hùng Vương – Văn Lang, có nguồn tham khảo cho từng sự kiện.">
+  <meta name="theme-color" content="#15110e">
+  <link rel="icon" href="assets/icons/drum.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip" href="#timeline-wrap">Bỏ qua đến dòng thời gian</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <img class="brand-logo" src="assets/icons/drum.svg" alt="" width="54" height="54">
+      <div class="brand-text">
+        <h1>LỊCH SỬ VIỆT NAM</h1>
+        <p class="tagline">Hành trình khám phá hàng nghìn năm dựng nước và giữ nước</p>
+      </div>
+    </div>
+
+    <div class="header-search">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search-input" type="search" placeholder="Tìm sự kiện, nhân vật, nhà nước, địa danh, năm…" autocomplete="off" spellcheck="false" aria-label="Tìm kiếm" aria-controls="search-results" aria-expanded="false" role="combobox">
+        <kbd title="Phím tắt">/</kbd>
+      </div>
+      <div id="search-results" class="search-results" role="listbox" hidden></div>
+    </div>
+
+    <div class="header-right">
+      <div class="header-year" title="Trục thời gian bắt đầu từ năm hiện tại">
+        <span>Năm hiện tại</span>
+        <strong id="current-year">2026</strong>
+      </div>
+      <button class="icon-btn" id="btn-about" title="Giới thiệu, hướng dẫn và nguyên tắc dữ liệu" aria-label="Giới thiệu">?</button>
+    </div>
+  </header>
+
+  <section class="motto" aria-label="Thông điệp">
+    <p>“Từ buổi đầu dựng nước đến Việt Nam hôm nay – <em>Một hành trình nghìn năm lịch sử.</em>”</p>
+    <ul class="stats">
+      <li><b id="stat-events">0</b> sự kiện</li>
+      <li><b id="stat-people">0</b> nhân vật</li>
+      <li><b id="stat-entities">0</b> đường timeline</li>
+      <li><a href="#/sources/all"><b id="stat-sources">0</b> nguồn tham khảo</a></li>
+    </ul>
+  </section>
+
+  <nav class="period-bar" id="period-bar" aria-label="Giai đoạn lịch sử"></nav>
+
+  <div class="toolbar" role="toolbar" aria-label="Điều khiển dòng thời gian">
+    <div class="tb-group">
+      <button class="tb-btn" id="btn-sidebar" aria-expanded="false" aria-controls="sidebar" title="Danh sách thực thể & bộ lọc">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Thực thể &amp; bộ lọc</span><em class="tb-badge" id="filter-badge" hidden>0</em>
+      </button>
+      <button class="tb-btn hide-sm" id="btn-collapse" aria-pressed="false" title="Thu gọn / mở rộng tất cả đường timeline"><span>Thu gọn tất cả</span></button>
+    </div>
+
+    <div class="progress" aria-label="Vị trí lịch sử đang xem">
+      <div class="progress-track" id="progress-track" title="Bấm để đi đến vị trí tương ứng">
+        <div class="progress-periods" id="progress-periods"></div>
+        <div class="progress-thumb" id="progress-thumb"></div>
+      </div>
+      <div class="progress-ends"><span id="progress-start">Hiện tại</span><span id="progress-label">Đang xem</span><span>Hùng Vương</span></div>
+    </div>
+
+    <div class="tb-group">
+      <div class="zoom hide-sm" role="group" aria-label="Phóng to thu nhỏ">
+        <button class="tb-btn sq" id="btn-zoom-out" title="Thu nhỏ (−)" aria-label="Thu nhỏ">−</button>
+        <button class="tb-btn zoom-val" id="btn-zoom-reset" title="Đặt lại mức zoom">100%</button>
+        <button class="tb-btn sq" id="btn-zoom-in" title="Phóng to (+)" aria-label="Phóng to">+</button>
+      </div>
+      <button class="tb-btn" id="btn-today" title="Trở về năm hiện tại">⟲ <span class="hide-sm">Về năm hiện tại</span></button>
+      <button class="tb-btn sq" id="btn-prev" title="Sự kiện trước" aria-label="Sự kiện trước">‹</button>
+      <button class="tb-btn sq" id="btn-next" title="Sự kiện sau" aria-label="Sự kiện sau">›</button>
+    </div>
+  </div>
+
+  <main class="app-main">
+    <aside class="sidebar" id="sidebar" aria-label="Thực thể lịch sử và bộ lọc">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Đóng">✕</button>
+      <div class="sidebar-body" id="sidebar-body"></div>
+    </aside>
+
+    <section class="timeline-wrap" id="timeline-wrap" aria-label="Dòng thời gian đa tuyến">
+      <div class="tl-viewport" id="tl-viewport" tabindex="0" aria-label="Dòng thời gian: lăn chuột để di chuyển theo thời gian"></div>
+      <div class="tl-mobile" id="tl-mobile" hidden></div>
+      <div class="tl-hint hide-sm">Lăn chuột / ↑ ↓: cuộn lên xuống · Shift + lăn: đi theo thời gian · Ctrl + lăn: phóng to · Kéo để di chuyển</div>
+    </section>
+
+    <aside class="detail-panel" id="detail-panel" aria-hidden="true" aria-label="Chi tiết">
+      <div class="dp-inner">
+        <div class="dp-head">
+          <button class="dp-btn" id="dp-back" title="Quay lại">← <span>Quay lại</span></button>
+          <span class="dp-kind" id="dp-kind"></span>
+          <div class="dp-nav">
+            <button class="dp-btn sq" id="dp-prev" title="Sự kiện trước" aria-label="Sự kiện trước">‹</button>
+            <button class="dp-btn sq" id="dp-next" title="Sự kiện sau" aria-label="Sự kiện sau">›</button>
+            <button class="dp-btn sq" id="dp-close" title="Đóng (Esc)" aria-label="Đóng">✕</button>
+          </div>
+        </div>
+        <div class="detail-body" id="detail-body"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Website cần JavaScript để hiển thị dòng thời gian.</p></noscript>
+
+  <!-- 1. Mô hình dữ liệu -->
+  <script src="js/history-data.js"></script>
+  <!-- 2. Dữ liệu lịch sử (có thể thêm file mới vào đây) -->
+  <script src="js/data/sources.js"></script>
+  <script src="js/data/periods.js"></script>
+  <script src="js/data/entities.js"></script>
+  <script src="js/data/people.js"></script>
+  <script src="js/data/events-ancient.js"></script>
+  <script src="js/data/events-medieval.js"></script>
+  <script src="js/data/events-modern.js"></script>
+  <script src="js/data/events-1954-1975.js"></script>
+  <script src="js/data/events-contemporary.js"></script>
+  <!-- 3. Bộ máy & giao diện -->
+  <script src="js/timeline-engine.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/entity-manager.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/event-detail.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

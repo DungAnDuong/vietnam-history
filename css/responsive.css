@@ -1,0 +1,95 @@
+/* =====================================================================
+ * responsive.css — Desktop · Tablet · Mobile
+ * ===================================================================== */
+
+/* Màn hình lớn: sidebar mặc định mở (xem app.js) */
+@media (max-width: 1280px) {
+  :root { --panel-w: 440px; }
+}
+
+/* Tablet: panel chi tiết đè lên timeline thay vì chia cột */
+@media (max-width: 1100px) {
+  .site-header { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .stats { display: none; }
+  .detail-panel { position: absolute; right: 0; top: 0; bottom: 0; }
+  .sidebar { position: absolute; left: 0; top: 0; bottom: 0; z-index: 25; box-shadow: 12px 0 30px rgba(0,0,0,.4); }
+  .sidebar-close { display: block; position: absolute; right: 8px; top: 8px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--night-3); color: var(--parchment); }
+}
+
+@media (max-width: 900px) {
+  .brand-text h1 { font-size: 21px; }
+  .tagline { display: none; }
+  .header-year strong { font-size: 22px; }
+  .toolbar { grid-template-columns: 1fr auto; }
+  .progress { grid-column: 1 / -1; order: 3; }
+  .tl-hint { display: none; }
+}
+
+/* =====================================================================
+ * Mobile: bố cục timeline dọc, trang cuộn tự nhiên
+ * ===================================================================== */
+@media (max-width: 760px) {
+  body { height: auto; min-height: 100vh; overflow: visible; overflow-x: hidden; font-size: 15px; }
+  .site-header {
+    grid-template-columns: 1fr auto; grid-template-areas: 'brand right' 'search search';
+    padding: 10px 14px 12px; gap: 10px;
+  }
+  .brand { grid-area: brand; gap: 10px; }
+  .brand-logo { width: 40px; height: 40px; }
+  .brand-text h1 { font-size: 19px; letter-spacing: .04em; }
+  .header-search { grid-area: search; }
+  .header-right { grid-area: right; gap: 8px; }
+  .header-year { padding: 2px 8px; }
+  .header-year span { font-size: 9.5px; }
+  .header-year strong { font-size: 20px; }
+  .search-results { position: fixed; left: 8px; right: 8px; top: 118px; max-height: calc(100vh - 130px); }
+
+  .motto { padding: 14px 14px 4px; }
+  .motto p { font-size: 14px; }
+
+  .period-bar { position: sticky; top: 0; z-index: 22; padding: 8px 12px; }
+  .toolbar { position: sticky; top: 58px; z-index: 21; padding: 6px 12px; gap: 8px; grid-template-columns: 1fr auto; }
+  .hide-sm { display: none !important; }
+  .tb-btn { height: 36px; }
+  .tb-btn.sq { width: 36px; }
+
+  .app-main { display: block; }
+  .timeline-wrap { display: block; }
+  .m-tabs { top: 120px; }
+
+  .sidebar {
+    position: fixed; inset: 0; width: 100% !important; z-index: 60;
+    transform: translateX(-100%); transition: transform .28s var(--ease);
+    border: 0;
+  }
+  .sidebar-open .sidebar { transform: none; }
+  .sidebar-body { width: 100%; padding: 16px 16px 60px; }
+  .sidebar-close { display: block; position: absolute; right: 12px; top: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--night-3); color: var(--parchment); }
+  .ent-btn { width: 30px; height: 30px; font-size: 14px; }
+  .ent-row { padding: 5px 4px; }
+  .check { padding: 6px 4px; }
+
+  /* Panel chi tiết toàn màn hình */
+  .detail-panel {
+    position: fixed; inset: 0; width: 100% !important; z-index: 70;
+    transform: translateY(100%); transition: transform .3s var(--ease);
+    border: 0; box-shadow: none;
+  }
+  .detail-panel.is-open { transform: none; }
+  .dp-inner { width: 100%; }
+  .dp-head { padding: 10px 12px; }
+  .dp-btn { height: 36px; }
+  .dp-btn.sq { width: 36px; }
+  .detail-body { padding: 16px 16px 80px; }
+  .dv-title { font-size: 23px; }
+  .dv-meta { grid-template-columns: 1fr; gap: 2px; }
+  .dv-meta dt { margin-top: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .ev-link { grid-template-columns: 1fr; gap: 0; }
+  .dv-sec p { text-align: left; }
+  body.detail-open { overflow: hidden; }
+}
+
+@media (max-width: 380px) {
+  .brand-text h1 { font-size: 17px; }
+  .header-year span { display: none; }
+}

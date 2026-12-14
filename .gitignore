@@ -1,0 +1,6 @@
+# Tài liệu tham khảo tải về (~1,4 GB, có file > 100 MB) — chỉ giữ danh mục
+tai-lieu-tham-khao/*
+!tai-lieu-tham-khao/DANH-MUC.md
+Thumbs.db
+desktop.ini
+.DS_Store
